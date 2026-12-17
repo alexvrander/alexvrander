@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ALEXVRANDER | Official Website</title>
+<meta name="description" content="Welcome to Alexvrander's official website. Find all my social media links here.">
+<meta name="theme-color" content="#080810">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --purple: #a66cff;
+    --purple-light: #c39aff;
+    --bg: #080810;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: var(--bg);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(rgba(5,5,15,.78), rgba(5,5,15,.92)),
+        url('background.jpg') center/cover no-repeat;
+    z-index: -3;
+    transform: scale(1.04);
+}
+
+.background::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, #702bff35, transparent 40%),
+        radial-gradient(circle at 80% 80%, #a64cff25, transparent 40%);
+}
+
+.background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(2px);
+}
+
+/* GLOW */
+.glow {
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    background: #862dff;
+    filter: blur(130px);
+    opacity: .15;
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.glow.one {
+    top: 5%;
+    left: -100px;
+}
+
+.glow.two {
+    bottom: 5%;
+    right: -100px;
+}
+
+/* MAIN */
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+}
+
+/* CARD */
+.card {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 28px 30px;
+    text-align: center;
+
+    background: rgba(15,15,30,.68);
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 28px;
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow:
+        0 0 50px rgba(116,55,255,.15),
+        0 20px 70px rgba(0,0,0,.4);
+
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PROFILE */
+.profile-wrapper {
+    position: relative;
+    width: 135px;
+    height: 135px;
+    margin: auto;
+}
+
+.profile {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--purple);
+    padding: 5px;
+    box-shadow: 0 0 30px #8b45ff80;
+    animation: profileGlow 3s infinite alternate;
+}
+
+@keyframes profileGlow {
+    from {
+        box-shadow: 0 0 15px #8b45ff60;
+    }
+    to {
+        box-shadow: 0 0 35px #a66cff;
+    }
+}
+
+/* STATUS */
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 17px;
+    padding: 6px 13px;
+    border-radius: 30px;
+    background: rgba(90,255,150,.08);
+    border: 1px solid rgba(90,255,150,.2);
+    color: #80ffad;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #57ff91;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #57ff91;
+}
+
+/* NAME */
+.name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    margin-top: 17px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 18px #a66cff90;
+}
+
+.username {
+    color: var(--purple-light);
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.bio {
+    font-size: 12px;
+    color: #c3c3d0;
+    margin: 20px 0 25px;
+    line-height: 1.9;
+}
+
+/* DIVIDER */
+.divider {
+    width: 65px;
+    height: 2px;
+    margin: 0 auto 25px;
+    background: linear-gradient(90deg, transparent, var(--purple), transparent);
+}
+
+/* LINKS */
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 15px;
+    color: white;
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .4px;
+
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 14px;
+
+    overflow: hidden;
+    transition: all .35s ease;
+}
+
+.link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, #692cff, #a64cff);
+    opacity: 0;
+    transition: .35s;
+}
+
+.link:hover::before {
+    opacity: 1;
+}
+
+.link:hover {
+    transform: translateY(-4px);
+    border-color: #b78aff;
+    box-shadow: 0 7px 25px #853cff45;
+}
+
+.link span {
+    position: relative;
+    z-index: 1;
+}
+
+.icon {
+    font-size: 19px;
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 30px;
+    font-size: 10px;
+    color: #77778a;
+    letter-spacing: 1.3px;
+    line-height: 2;
+}
+
+.footer span {
+    color: var(--purple-light);
+    font-weight: 600;
+}
+
+/* EXTRA */
+.tagline {
+    margin-top: 22px;
+    color: #77778a;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* MOBILE */
+@media(max-width: 400px) {
+    .card {
+        padding: 32px 20px 25px;
+    }
+
+    .name {
+        font-size: 23px;
+    }
+
+    .profile-wrapper {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* ACCESSIBILITY */
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<main class="container">
+
+<div class="card">
+
+    <!-- PROFILE -->
+    <div class="profile-wrapper">
+        <img
+            src="profile.jpg"
+            alt="Alexvrander Profile"
+            class="profile"
+        >
+    </div>
+
+    <!-- STATUS -->
+    <div class="status">
+        <span class="status-dot"></span>
+        WELCOME TO MY WEBSITE
+    </div>
+
+    <!-- IDENTITY -->
+    <h1 class="name">ALEXVRANDER</h1>
+
+    <p class="username">@alexvrander</p>
+
+    <p class="bio">
+        WELCOME TO MY OFFICIAL WEBSITE <br>
+        Find me on all social media platforms.<br>
+        Stay connected with me!
+    </p>
+
+    <div class="divider"></div>
+
+    <!-- SOCIAL MEDIA -->
+    <div class="links">
+
+        <a class="link"
+           href="https://www.tiktok.com/@alexvrander"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span class="icon"></span>
+            <span>TikTok</span>
+        </a>
+
+        <a class="link"
+           href="https://www.instagram.com/alexvrander/"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span class="icon"></span>
+            <span>Instagram</span>
+        </a>
+
+        <a class="link"
+           href="https://whatsapp.com/channel/0029Vb9VjImC6ZvmJWdxkK40"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span class="icon"></span>
+            <span>WhatsApp Channel</span>
+        </a>
+
+        <a class="link"
+           href="https://chat.whatsapp.com/CKyT1Nx75wC9SAOMKMTS04?s=cl&p=a&iam=2"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span class="icon"></span>
+            <span>WhatsApp Group</span>
+        </a>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="tagline">
+        CONNECT • CREATE • INSPIRE
+    </div>
+
+    <div class="footer">
+        © 2026 <span>ALEXVRANDER</span><br>
+        ALL RIGHTS RESERVED
+    </div>
+
+</div>
+
+</main>
+
+</body>
+</html>
